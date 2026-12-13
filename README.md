@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/hoangthuonghai/DaoTN-DaodeTracNghiem/main/assets/icon.png" alt="DaoTN Logo" width="140" height="140">
+  <img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/icon.png" alt="DaoTN Logo" width="140" height="140">
 </p>
 <h1 align="center">DaoTN - Đảo đề Trắc nghiệm</h1>
 <p align="center">
   Công cụ đảo đề thi trắc nghiệm <b>NHANH CHÓNG, CHÍNH XÁC</b> và hoàn toàn <b>MIỄN PHÍ</b>.
 </p>
 <p align="center">
-  🔗 Trang web chính: <a href="https://hoangthuonghai.github.io/DaoTN-DaodeTracNghiem/">hoangthuonghai.github.io/DaoTN-DaodeTracNghiem</a>
+  🔗 Trang web chính: <a href="https://hoanghai2k.github.io/DaoTN/">hoanghai2k.github.io/DaoTN</a>
 </p>
 
 ---
