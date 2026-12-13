@@ -1,5 +1,5 @@
 // Tăng số phiên bản mỗi lần cập nhật file để máy người dùng tải bản mới
-const CACHE_NAME = 'daotn-v5';
+const CACHE_NAME = 'daotn-v6';
 
 const ASSETS_TO_CACHE = [
   './',
