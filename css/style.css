@@ -190,3 +190,5 @@ body.noSample .smc{display:none!important}body.noGuide details.gd{display:none!i
 .upr{display:flex;align-items:center;justify-content:space-between;gap:12px}.upr h4{margin:0 0 2px}.upr .sd{margin:0}
 .upst{margin:14px 0 0;font-size:15px;line-height:1.45;color:var(--tx)}.upst.er{color:#d92d20}.upst[hidden]{display:none}
 .pill:disabled{opacity:.55;cursor:default}
+
+.pre{min-height:48px}.pre .mf{font-family:'Cambria Math',Cambria,'Times New Roman',serif}.pctl select.mon{width:150px;padding:7px 10px;margin-left:12px}
