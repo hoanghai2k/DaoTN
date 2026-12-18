@@ -53,7 +53,6 @@ Bạn có thể chọn **một trong hai cách** cài đặt dưới đây tùy 
 
 
 📸 **Xem hình ảnh minh họa cài đặt PWA:**
-📸 **Xem hình ảnh minh họa cài đặt PWA:**
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/hoanghai2k/ScanTN/main/assets/pwa-android.png" alt="Hướng dẫn cài PWA trên Android" width="500"><img src="https://raw.githubusercontent.com/hoanghai2k/ScanTN/main/assets/pwa-ios.png" alt="Hướng dẫn cài PWA trên iOS" width="500">
