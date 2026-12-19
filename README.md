@@ -47,16 +47,6 @@ Bạn có thể chọn **một trong hai cách** cài đặt dưới đây tùy 
 ### 1.2. Cách 2: Cài đặt dưới dạng Ứng dụng Web (PWA)
 > Không cần tải, không cần cửa hàng — thêm ra màn hình là dùng ngay!
 
-| STT | Thiết bị | Cách thực hiện |
-|-----|----------|----------------|
-| 1 | 📱 iOS | ⚠️ **Bắt buộc dùng Safari** → Mở link chính → nhấn nút **Chia sẻ** ở dưới → **Thêm vào Màn hình chính** → Nhấn **Thêm** |
-| 2 | 🍎 macOS | Khuyến nghị dùng Safari: Vào menu **Tệp** → **Thêm vào Dock**<br>Hoặc dùng Chrome/Edge: nhấn biểu tượng cài đặt trên thanh địa chỉ → **Cài đặt DaoTN** |
-| 3 | 🤖 Android | Mở link chính bằng **Chrome** → nhấn ⋮ trên góc trên bên phải → **Thêm vào màn hình chính** → Xác nhận |
-| 4 | 🪟 Windows | Mở link chính bằng **Edge** hoặc **Chrome** → nhấn biểu tượng cài đặt trên thanh địa chỉ → **Cài đặt DaoTN** → Nhấn **Cài đặt** |
-
-✅ Xong! Biểu tượng DaoTN sẽ xuất hiện trên màn hình chính / màn hình nền — mở và sử dụng bất kỳ lúc nào.
-
-
 📸 **Xem hình ảnh minh họa cài đặt PWA:**
 <p align="center">
 <img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/dao-pwa-ios.png" alt="Hướng dẫn cài PWA trên iOS" width="500">
@@ -65,6 +55,8 @@ Bạn có thể chọn **một trong hai cách** cài đặt dưới đây tùy 
 <img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/dao-pwa-android.png" alt="Hướng dẫn cài PWA trên Android" width="500">
 <img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/dao-pwa-win.png" alt="Hướng dẫn cài PWA trên Windows" width="500">
 </p>
+
+✅ Xong! Biểu tượng DaoTN sẽ xuất hiện trên màn hình chính / màn hình nền — mở và sử dụng bất kỳ lúc nào.
 
 ---
 
@@ -91,8 +83,7 @@ Bạn có thể chọn **một trong hai cách** cài đặt dưới đây tùy 
 ## Hỗ trợ dự án
 Nếu bạn thấy dự án hữu ích và muốn hỗ trợ phát triển, bạn có thể ủng hộ qua các kênh sau:
 
-<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/QR_MB.png" alt="Mời tác giả cafe" width="250">
-<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/QR_MoMo.png" alt="Mời tác giả cafe" width="250">
+<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/QR_MB.png" alt="Mời tác giả cafe" width="250"><img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/QR_MoMo.png" alt="Mời tác giả cafe" width="250">
 
 Mọi đóng góp đều rất được trân trọng ❤️ Cảm ơn bạn đã sử dụng DaoTN!
 
