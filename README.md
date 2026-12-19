@@ -6,7 +6,7 @@
   Công cụ đảo đề thi trắc nghiệm <b>NHANH CHÓNG, CHÍNH XÁC</b> và hoàn toàn <b>MIỄN PHÍ</b>.
 </p>
 <p align="center">
-  🔗 Trang web chính: <a href="https://hoanghai2k.github.io/DaoTN/">hoanghai2k.github.io/DaoTN</a>
+  🔗 Link web DaoTN: <a href="https://hoanghai2k.github.io/DaoTN/">hoanghai2k.github.io/DaoTN</a>
 </p>
 
 ---
@@ -28,14 +28,14 @@ Bạn có thể chọn **một trong hai cách** cài đặt dưới đây tùy 
 ### 1.1. Cách 1: Tải file cài đặt trực tiếp *(Khuyến nghị cho Android & Windows)*
 > ✅ **Ưu điểm:** Cài đặt nhanh, dùng ngay không cần trình duyệt, hoạt động hoàn toàn độc lập
 
+<div align="center">
+  
 | STT | Hệ điều hành | Link tải phiên bản mới nhất |
 |-----|--------------|-----------------------------|
 | 1 | 🤖 Android | <a href="https://github.com/hoanghai2k/DaoTN/releases/latest/download/DaoTN.apk">Tải DaoTN.apk</a> |
 | 2 | 🪟 Windows | <a href="https://github.com/hoanghai2k/DaoTN/releases/latest/download/DaoTN.msi">Tải DaoTN.msi</a> |
 
-> 💡 **Lưu ý khi cài đặt:**
-> - **Android:** Sau khi tải xong, mở file `.apk` → cho phép trình duyệt/quản lý file cài ứng dụng từ nguồn không xác định → tiến hành cài đặt
-> - **Windows:** Nhấp đúp file `.msi` → làm theo các bước trình cài đặt. Nếu Windows SmartScreen cảnh báo, chọn **Thông tin thêm** → **Vẫn chạy** — ứng dụng hoàn toàn an toàn
+</div>
 
 📸 **Xem hình ảnh minh họa cài đặt .APK và .MSI:**
 <p align="center">
@@ -91,10 +91,8 @@ Bạn có thể chọn **một trong hai cách** cài đặt dưới đây tùy 
 ## Hỗ trợ dự án
 Nếu bạn thấy dự án hữu ích và muốn hỗ trợ phát triển, bạn có thể ủng hộ qua các kênh sau:
 
-| STT | Phương thức | Thông tin tài khoản |
-|-----|-------------|---------------------|
-| 1 | 🏦 Ngân hàng Quân đội (MB) | Số tài khoản: **2300119889007**<br>Tên chủ tài khoản: **HOANG THUONG HAI** |
-| 2 | 💳 MoMo | Số điện thoại: **0987942914**<br>Tên: **HOANG THUONG HAI** |
+<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/QR_MB.png" alt="Mời tác giả cafe" width="250">
+<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/QR_MoMo.png" alt="Mời tác giả cafe" width="250">
 
 Mọi đóng góp đều rất được trân trọng ❤️ Cảm ơn bạn đã sử dụng DaoTN!
 
