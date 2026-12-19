@@ -39,8 +39,8 @@ Bạn có thể chọn **một trong hai cách** cài đặt dưới đây tùy 
 
 📸 **Xem hình ảnh minh họa cài đặt .APK và .MSI:**
 <p align="center">
-<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/dao-apk.png" alt="Hướng dẫn cài đặt APK trên Android" width="500">
-<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/dao-msi.png" alt="Hướng dẫn cài đặt MSI trên Windows" width="500">
+<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/dao-apk.png" alt="Hướng dẫn cài đặt APK trên Android" width="700">
+<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/dao-msi.png" alt="Hướng dẫn cài đặt MSI trên Windows" width="700">
 </p>
 ---
 
@@ -49,11 +49,11 @@ Bạn có thể chọn **một trong hai cách** cài đặt dưới đây tùy 
 
 📸 **Xem hình ảnh minh họa cài đặt PWA:**
 <p align="center">
-<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/dao-pwa-ios.png" alt="Hướng dẫn cài PWA trên iOS" width="500">
-<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/dao-pwa-mac.png" alt="Hướng dẫn cài PWA trên macOS" width="500">
+<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/dao-pwa-ios.png" alt="Hướng dẫn cài PWA trên iOS" width="700">
+<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/dao-pwa-mac.png" alt="Hướng dẫn cài PWA trên macOS" width="700">
 </p><p align="center">
-<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/dao-pwa-android.png" alt="Hướng dẫn cài PWA trên Android" width="500">
-<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/dao-pwa-win.png" alt="Hướng dẫn cài PWA trên Windows" width="500">
+<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/dao-pwa-android.png" alt="Hướng dẫn cài PWA trên Android" width="700">
+<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/dao-pwa-win.png" alt="Hướng dẫn cài PWA trên Windows" width="700">
 </p>
 
 ✅ Xong! Biểu tượng DaoTN sẽ xuất hiện trên màn hình chính / màn hình nền — mở và sử dụng bất kỳ lúc nào.
@@ -81,14 +81,14 @@ Bạn có thể chọn **một trong hai cách** cài đặt dưới đây tùy 
 ---
 
 ## Hỗ trợ dự án
-Nếu bạn thấy dự án hữu ích và muốn hỗ trợ phát triển, bạn có thể ủng hộ qua các kênh sau:
+<p align="center">Nếu bạn thấy dự án hữu ích và muốn hỗ trợ phát triển, bạn có thể ủng hộ qua các kênh sau:</p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/QR_MB.png" alt="Mời tác giả cafe" width="250">
-<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/QR_MoMo.png" alt="Mời tác giả cafe" width="250">
+<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/QR_MB.png" alt="Mời tác giả cafe" width="300">
+<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/QR_MoMo.png" alt="Mời tác giả cafe" width="300">
 </p>
 
-Mọi đóng góp đều rất được trân trọng ❤️ Cảm ơn bạn đã sử dụng DaoTN!
+<p align="center">Mọi đóng góp đều rất được trân trọng ❤️ Cảm ơn bạn đã sử dụng DaoTN!</p>
 
 ---
 
