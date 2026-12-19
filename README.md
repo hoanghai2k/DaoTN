@@ -83,7 +83,10 @@ Bạn có thể chọn **một trong hai cách** cài đặt dưới đây tùy 
 ## Hỗ trợ dự án
 Nếu bạn thấy dự án hữu ích và muốn hỗ trợ phát triển, bạn có thể ủng hộ qua các kênh sau:
 
-<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/QR_MB.png" alt="Mời tác giả cafe" width="250"><img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/QR_MoMo.png" alt="Mời tác giả cafe" width="250">
+<p align="center">
+<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/QR_MB.png" alt="Mời tác giả cafe" width="250">
+<img src="https://raw.githubusercontent.com/hoanghai2k/DaoTN/main/assets/QR_MoMo.png" alt="Mời tác giả cafe" width="250">
+</p>
 
 Mọi đóng góp đều rất được trân trọng ❤️ Cảm ơn bạn đã sử dụng DaoTN!
 
