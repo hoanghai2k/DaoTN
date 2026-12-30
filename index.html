@@ -21,6 +21,202 @@ if(S.bg)R.style.setProperty('--bg',S.bg)}catch(e){}
 setTimeout(function(){R.classList.remove('boot')},4000)})();
 </script>
 <script src="js/version.js"></script>
+<script>
+/* ===== DaoTN v4.0.1: Bảng thông báo độc lập giữa màn hình =====
+   Hiển thị duy nhất 1 bảng thông báo căn giữa màn hình, không xếp chồng lộn xộn
+   và không phụ thuộc alert/confirm/prompt/Notification của trình duyệt hay HĐH. */
+(function(){
+ if(window.DaoTNNotify && window.DaoTNNotify.__v401m) return;
+ var lastKey='', lastAt=0, activeResolve=null, isProgOpen=false;
+ var TITLES={
+  ok:'Thông báo',
+  er:'Lỗi',
+  wn:'Cảnh báo',
+  in:'Thông báo'
+ };
+ function kindOf(text, flag){
+  if(flag==='ok') return 'ok';
+  if(flag==='wn'||flag==='warn') return 'wn';
+  if(flag==='in'||flag==='info') return 'in';
+  if(flag===true||flag===1||flag==='er'||flag==='error') return 'er';
+  var s=String(text||'');
+  if(/^(⚠️|Cảnh báo|Chú ý)/i.test(s)) return 'wn';
+  if(/(^|\s)(Lỗi|Không thể|Không |Chưa đúng|Trình duyệt chặn|Còn lỗi|Mã đề đang)/i.test(s)) return 'er';
+  if(/^(✅|✓)|(^|\] )Đã /i.test(s)) return 'ok';
+  return 'in';
+ }
+ function ensureModal(){
+  var bg=document.getElementById('dtn-modal-bg');
+  if(!bg && document.body){
+   bg=document.createElement('div');
+   bg.id='dtn-modal-bg';
+   bg.setAttribute('role','dialog');
+   bg.setAttribute('aria-modal','true');
+   bg.innerHTML='<div class="dtn-modal in single"><h3 class="dtn-mt">Thông báo</h3><div class="dtn-mb"></div><div class="dtn-mp"><span class="dtn-sp"></span><span>Vui lòng chờ…</span></div><input class="dtn-mi" type="text" style="display:none"><div class="dtn-mf"></div></div>';
+   document.body.appendChild(bg);
+  }
+  return bg;
+ }
+ function closeModal(val){
+  var bg=document.getElementById('dtn-modal-bg');
+  if(bg) bg.classList.remove('on');
+  isProgOpen=false;
+  document.removeEventListener('keydown', onModalKey);
+  if(activeResolve){
+   var fn=activeResolve; activeResolve=null;
+   fn(val);
+  }
+ }
+ var keyHandlerMode='alert';
+ var keyHandlerInp=null;
+ function onModalKey(e){
+  if(e.key==='Escape'){
+   closeModal(keyHandlerMode==='confirm'?false:(keyHandlerMode==='prompt'?null:true));
+  } else if(e.key==='Enter'){
+   if(keyHandlerMode==='prompt') closeModal(keyHandlerInp?keyHandlerInp.value:'');
+   else if(keyHandlerMode==='alert') closeModal(true);
+  }
+ }
+ function openDialog(opts){
+  opts=opts||{};
+  var msg=String(opts.message==null?'':opts.message).trim();
+  if(!msg) return Promise.resolve(true);
+  var isProg=!!opts.progress;
+  var k=kindOf(msg, opts.type);
+  var now=Date.now();
+  var dk=k+'|'+msg;
+  if(!isProg && !opts.mode && dk===lastKey && (now-lastAt)<700) return Promise.resolve(true);
+  lastKey=dk; lastAt=now;
+  return new Promise(function(resolve){
+   var run=function(){
+    var bg=ensureModal();
+    if(!bg){ resolve(opts.mode==='confirm'?false:(opts.mode==='prompt'?null:true)); return; }
+    var card=bg.querySelector('.dtn-modal');
+    var mode=opts.mode||'alert';
+    var title=opts.title||(mode==='confirm'?'Xác nhận':mode==='prompt'?'Nhập thông tin':(isProg?'Đang xử lý':TITLES[k]||'Thông báo'));
+    card.className='dtn-modal '+k+(mode==='alert'?' single':'')+(isProg?' prog':'');
+    card.querySelector('.dtn-mt').textContent=title;
+    card.querySelector('.dtn-mb').textContent=msg;
+    var inp=card.querySelector('.dtn-mi');
+    keyHandlerInp=inp;
+    keyHandlerMode=mode;
+    if(mode==='prompt'){ inp.style.display=''; inp.value=opts.defaultValue||''; }
+    else { inp.style.display='none'; inp.value=''; }
+    var ft=card.querySelector('.dtn-mf'); ft.innerHTML='';
+    isProgOpen=isProg;
+    if(activeResolve){ var old=activeResolve; activeResolve=null; try{old(false);}catch(e){} }
+    activeResolve=resolve;
+    if(!isProg){
+     if(mode==='confirm'||mode==='prompt'){
+      var cBtn=document.createElement('button');
+      cBtn.type='button'; cBtn.className='dtn-btn c';
+      cBtn.textContent=opts.cancelText||'Huỷ';
+      cBtn.onclick=function(){ closeModal(mode==='confirm'?false:null); };
+      ft.appendChild(cBtn);
+     }
+     var okBtn=document.createElement('button');
+     okBtn.type='button'; okBtn.className='dtn-btn p';
+     okBtn.textContent=opts.okText||'OK';
+     okBtn.onclick=function(){ closeModal(mode==='prompt'?inp.value:true); };
+     ft.appendChild(okBtn);
+     bg.onclick=function(e){ if(e.target===bg) closeModal(mode==='confirm'?false:(mode==='prompt'?null:true)); };
+     document.addEventListener('keydown', onModalKey);
+     setTimeout(function(){ if(mode==='prompt') inp.focus(); else okBtn.focus(); }, 20);
+    } else {
+     bg.onclick=null;
+     document.removeEventListener('keydown', onModalKey);
+    }
+    bg.classList.add('on');
+   };
+   if(document.body) run(); else document.addEventListener('DOMContentLoaded', run, {once:true});
+  });
+ }
+ function show(text, flag, ms, opts){
+  opts=opts||{};
+  var msg=String(text==null?'':text).trim();
+  if(!msg) return null;
+  var isProg=!!opts.progress || /^Đang (đọc|chuẩn bị|tạo|đóng gói|kiểm tra|tải)/i.test(msg);
+  return openDialog({
+   message:msg,
+   type:flag,
+   title:opts.title,
+   mode:'alert',
+   progress:isProg
+  });
+ }
+ function installOverrides(){
+  window.toast=function(t, bad, ms){ return show(t, bad, ms); };
+  window.alert=function(msg){ return openDialog({message:msg, title:'Thông báo', mode:'alert', type:kindOf(msg)}); };
+  window.dtnAlert=function(msg, title, type){ return openDialog({message:msg, title:title, mode:'alert', type:type||kindOf(msg)}); };
+  window.dtnConfirm=function(msg, title){ return openDialog({message:msg, title:title||'Xác nhận', mode:'confirm', type:'in'}); };
+  window.dtnPrompt=function(msg, defVal, title){ return openDialog({message:msg, defaultValue:defVal||'', title:title||'Nhập thông tin', mode:'prompt', type:'in'}); };
+  window.confirm=function(msg){ show(msg, 'wn'); return false; };
+  window.prompt=function(msg, def){ show(msg, 'in'); return def||null; };
+  // Vô hiệu hóa thông báo mặc định của hệ điều hành / trình duyệt (Web Notification API)
+  try{
+   var FakeNotif=function(title, options){
+    options=options||{};
+    var body=options.body? (title+'\n'+options.body) : title;
+    openDialog({message:body, title:title||'Thông báo', mode:'alert', type:'in'});
+    this.title=String(title||'');
+    this.body=String(options.body||'');
+    this.close=function(){ closeModal(true); };
+   };
+   FakeNotif.permission='granted';
+   FakeNotif.requestPermission=function(cb){
+    var p=Promise.resolve('granted');
+    if(typeof cb==='function') try{cb('granted');}catch(e){}
+    return p;
+   };
+   try{ Object.defineProperty(window, 'Notification', {value:FakeNotif, writable:true, configurable:true}); }
+   catch(e){ window.Notification=FakeNotif; }
+  }catch(e){}
+  try{
+   if(window.ServiceWorkerRegistration && ServiceWorkerRegistration.prototype && ServiceWorkerRegistration.prototype.showNotification){
+    ServiceWorkerRegistration.prototype.showNotification=function(title, options){
+     options=options||{};
+     var body=options.body? (title+'\n'+options.body) : title;
+     openDialog({message:body, title:title||'Thông báo', mode:'alert', type:'in'});
+     return Promise.resolve();
+    };
+   }
+  }catch(e){}
+ }
+ // Theo dõi các vùng thông báo nội tuyến (#mx, #fm, #cm, #updSt)
+ function observeStatus(){
+  if(!window.MutationObserver || !document.body) return;
+  var ids=['mx','fm','cm','updSt'];
+  var prev={};
+  ids.forEach(function(id){
+   var el=document.getElementById(id);
+   if(!el) return;
+   prev[id]=(el.textContent||'').trim();
+   var mo=new MutationObserver(function(){
+    if(el.hidden){
+     if(isProgOpen) closeModal(true);
+     return;
+    }
+    var txt=(el.textContent||'').trim();
+    if(!txt){
+     if(isProgOpen) closeModal(true);
+     prev[id]='';
+     return;
+    }
+    if(txt===prev[id]) return;
+    prev[id]=txt;
+    var isErr=el.classList.contains('er') || (el.style && el.style.color && /d92d20|red|217,\s*45,\s*32/i.test(el.style.color));
+    var isProg=/^Đang (đọc|chuẩn bị|tạo|đóng gói|kiểm tra|tải)/i.test(txt);
+    show(txt, isErr?1:undefined, undefined, isProg?{progress:true,title:'Đang xử lý'}:undefined);
+   });
+   mo.observe(el, {childList:true, characterData:true, subtree:true, attributes:true, attributeFilter:['class','hidden','style']});
+  });
+ }
+ window.DaoTNNotify={__v401m:true, show:show, close:closeModal, alert:openDialog, confirm:function(m,t){return openDialog({message:m,title:t||'Xác nhận',mode:'confirm',type:'in'});}, prompt:function(m,d,t){return openDialog({message:m,defaultValue:d||'',title:t||'Nhập thông tin',mode:'prompt',type:'in'});}, install:installOverrides, observe:observeStatus};
+ installOverrides();
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', observeStatus);
+ else observeStatus();
+})();
+</script>
 <script src="libs/jszip.min.js"></script>
 </head>
 <body>
@@ -117,6 +313,7 @@ setTimeout(function(){R.classList.remove('boot')},4000)})();
 <script src="js/cai-dat.js"></script>
 <script src="js/cap-nhat.js"></script>
 <script>document.documentElement.classList.remove('boot')</script>
+<script>(function(){window.APP_VERSION='4.0.1';var u=document.getElementById('updTxt');if(u)u.textContent='Version 4.0.1';if(window.DaoTNNotify){window.DaoTNNotify.install();}})();</script>
 <script src="js/pwa.js"></script>
 </body>
 </html>
